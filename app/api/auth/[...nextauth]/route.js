@@ -62,7 +62,7 @@ export const authOptions = {
 
                 token.accessToken = result.accessToken;
                 token.refreshToken = result.refreshToken;
-                token.accessTokenExpires = Date.now() + (1000 * 60 * 60) //1h
+                token.accessTokenExpires = Date.now() + (1000 * 60 ) //1h
 
                 return token;
             }
@@ -76,7 +76,7 @@ export const authOptions = {
 
                     token.accessToken = user.accessToken;
                     token.refreshToken = user.refreshToken;
-                    token.accessTokenExpires = Date.now() + (1000 * 60 * 60) //1h
+                    token.accessTokenExpires = Date.now() + (1000 * 60 ) //1h
                 }
             }
             // 토큰 만료 전이면 기존 토큰 반환
@@ -110,6 +110,7 @@ export const authOptions = {
 
 async function refreshAccessToken(token) {
     console.log("refreshAccessToken");
+    
     try {
         const res = await fetch("http://localhost:8080/api/accounts/refresh", {
             method: 'POST',
@@ -122,7 +123,6 @@ async function refreshAccessToken(token) {
 
         const refreshedUser = await res.json();
         if (!res.ok) {
-            console.error("백엔드 리프레시 실패 응답:", refreshedUser);
             throw new Error("Failed to refresh token");
         }
 
@@ -133,7 +133,7 @@ async function refreshAccessToken(token) {
         token.accessToken = refreshedUser.accessToken;
         token.refreshToken = refreshedUser.refreshToken;
 
-        token.accessTokenExpires = Date.now() + (60 * 60 * 1000); // 1시간으로 재설정
+        token.accessTokenExpires = Date.now() + (60 * 1000); // 1시간으로 재설정
         return token;
     } catch (error) {
         console.error("Error refreshing token:", error);
